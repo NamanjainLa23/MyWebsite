@@ -9,6 +9,7 @@ const others = posts.filter((p) => p.data.by);
 ---
 <Base title="Writing">
   <h1>Writing</h1>
+  {posts.length === 0 && <p class="lead">Coming soon.</p>}
   <PostList posts={mine} />
   {others.length > 0 && (<><h2>Blogs I recommend</h2><PostList posts={others} /></>)}
 </Base>

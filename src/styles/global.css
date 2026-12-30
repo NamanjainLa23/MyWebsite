@@ -41,3 +41,4 @@ a.card:hover { border-color:var(--accent); }
 .comments { margin-top:3rem; }
 .skip { position:absolute; left:-999px; }
 .skip:focus { left:1rem; top:1rem; background:var(--surface); padding:.5rem; }
+.avatar { border-radius:50%; object-fit:cover; margin-bottom:1rem; }

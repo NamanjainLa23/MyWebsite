@@ -11,6 +11,7 @@ const papers = await Promise.all(
 <Base title="Papers">
   <h1>Papers</h1>
   <p class="lead">Research I think is worth reading.</p>
+  {papers.length === 0 && <p class="muted">Coming soon.</p>}
   <ul class="list">
     {papers.map(({ data, Content }) => (
       <li>

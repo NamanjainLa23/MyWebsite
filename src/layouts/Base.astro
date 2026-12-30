@@ -3,18 +3,16 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/fraunces';
 import '../styles/global.css';
 import { site } from '../config';
-import { getCollection } from 'astro:content';
 
 interface Props { title?: string; description?: string }
 const { title, description = site.tagline } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const has = async (name: 'blog' | 'papers' | 'books') => (await getCollection(name)).length > 0;
 const nav = [
+  ['Writing', '/blog/'],
   ['Projects', '/projects/'],
-  ...((await has('blog')) ? [['Writing', '/blog/']] : []),
-  ...((await has('papers')) ? [['Papers', '/papers/']] : []),
-  ...((await has('books')) ? [['Books', '/books/']] : []),
+  ['Papers', '/papers/'],
+  ['Books', '/books/'],
   ['About', '/about/'],
 ];
 const socials = [

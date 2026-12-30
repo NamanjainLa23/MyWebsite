@@ -2,11 +2,11 @@
 export const site = {
   name: 'Naman Jain',
   role: 'Senior Data and AI Engineer',
-  tagline: 'Data and AI Engineer building production data pipelines, NLU, Applied AI and LLM systems.',
+  tagline: 'Data, AI, and a lot of curiosity.',
   location: 'Bengaluru, India',
   bio: [
-    'I have 6+ years of experience architecting, building and owning production systems at Xperi (TiVo) and Mu Sigma, serving more than 50 million customers worldwide.',
-    'Today I build content data pipelines at TiVo. Before that I worked on the NLU, voice and LLM layers of its voice assistant.',
+    "I'm an engineer in Bengaluru. I spend my days on data pipelines and LLM systems, and I like building things on the side, from a book-sharing app to a 3D basketball arena.",
+    "Away from the keyboard it's maths, physics, basketball, guitar and boxing. Here I collect what I'm building, reading and learning.",
   ],
   skills: {
     'Programming': ['Python', 'SQL', 'C', 'Bash'],
