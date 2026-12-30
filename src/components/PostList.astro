@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { posts: CollectionEntry<'blog'>[] }
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<ul class="list">
+  {Astro.props.posts.map(({ id, data }) => (
+    <li>
+      <h3><a href={data.url ?? `/blog/${id}/`}>{data.title}{data.url && ' ↗'}</a> {data.sample && <span class="badge">Sample</span>}</h3>
+      <p class="muted">{data.by ?? fmt(data.date)}</p>
+      {data.description && <p>{data.description}</p>}
+    </li>
+  ))}
+</ul>

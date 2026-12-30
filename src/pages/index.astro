@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../config';
+import { getProjects, getPosts } from '../data';
+
+const projects = await getProjects();
+const posts = await getPosts();
+const mine = posts.filter((p) => !p.data.by);
+const sections = [
+  { name: 'Projects', href: '/projects/', count: projects.length, text: 'Things I have built, with demos and live links.' },
+  { name: 'Writing', href: '/blog/', count: posts.length, text: 'My posts and blogs I recommend.' },
+  { name: 'Papers', href: '/papers/', count: (await getCollection('papers')).length, text: 'Research worth your time.' },
+  { name: 'Books', href: '/books/', count: (await getCollection('books')).length, text: 'My reading recommendations.' },
+].filter((s) => s.count > 0);
+---
+<Base>
+  <section class="hero">
+    {site.openToWork && <a class="status" href="/about/#contact">{site.openToWork}</a>}
+    <h1>Hi, I'm {site.name}.</h1>
+    <p class="lead">{site.tagline}</p>
+    {site.bio.map((p) => <p>{p}</p>)}
+    <p class="row">
+      <a class="button primary" href="/projects/">See my work</a>
+      {site.resume && <a class="button" href={site.resume}>Résumé</a>}
+      {site.linkedin && <a class="button" href={site.linkedin}>LinkedIn</a>}
+      {site.github && <a class="button" href={site.github}>GitHub</a>}
+    </p>
+  </section>
+
+  <h2>Projects</h2>
+  <div class="grid">{projects.slice(0, 4).map((p) => <ProjectCard project={p} />)}</div>
+
+  <h2>Explore</h2>
+  <div class="grid tiles">
+    {sections.map((s) => (
+      <a class="card" href={s.href}>
+        <span class="count">{s.count}</span>
+        <h3>{s.name} →</h3>
+        <p>{s.text}</p>
+      </a>
+    ))}
+  </div>
+
+  {mine.length > 0 && (<><h2>Latest writing</h2><PostList posts={mine.slice(0, 3)} /></>)}
+</Base>

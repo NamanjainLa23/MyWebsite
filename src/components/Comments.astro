@@ -1,0 +1,21 @@
+---
+import { site } from '../config';
+const g = site.giscus;
+const ready = g.repo && g.repoId && g.category && g.categoryId;
+---
+{ready && (
+  <section class="comments">
+    <h2>Comments</h2>
+    <div id="giscus" data-repo={g.repo} data-repo-id={g.repoId} data-category={g.category} data-category-id={g.categoryId}></div>
+    <script>
+      const host = document.getElementById('giscus')!;
+      const s = document.createElement('script');
+      s.src = 'https://giscus.app/client.js';
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      for (const [k, v] of Object.entries(host.dataset)) s.dataset[k] = v;
+      Object.assign(s.dataset, { mapping: 'pathname', inputPosition: 'top', reactionsEnabled: '1', theme: document.documentElement.dataset.theme });
+      host.after(s);
+    </script>
+  </section>
+)}

@@ -1,0 +1,10 @@
+---
+interface Props { youtube?: string; video?: string; title: string }
+const { youtube, video, title } = Astro.props;
+---
+{youtube ? (
+  <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${youtube}`} title={`${title} demo`}
+    loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+) : video ? (
+  <video class="video" src={video} poster={video.replace(/\.mp4$/, '.jpg')} controls preload="none" aria-label={`${title} demo`}></video>
+) : null}

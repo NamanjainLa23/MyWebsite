@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+---
+<Base title="About">
+  <article class="prose">
+    <h1>About</h1>
+    {site.bio.map((p) => <p>{p}</p>)}
+    <h2>Experience</h2>
+    <h3>Senior Data Engineer · Xperi</h3>
+    <p class="muted">September 2025 – Present · Bengaluru</p>
+    <ul>
+      <li>Designed and built TiVo's central content pipeline: it ingests provider catalogs, maps them to a common schema and publishes them over Kafka.</li>
+      <li>Owned the catalog and knowledge-graph pipelines behind TiVo's voice assistant, used by 50 million users across 17 operators.</li>
+    </ul>
+    <h3>Software Engineer · Xperi</h3>
+    <p class="muted">June 2022 – August 2025 · Bengaluru</p>
+    <ul>
+      <li>Built and maintained microservices and REST APIs for NLU and dialog management.</li>
+      <li>Migrated a voice service from Tornado to async FastAPI and upgraded the platform to Debian 12 and Python 3.12.</li>
+      <li>Architected an LLM translation pipeline (Claude on Bedrock) that replaced an external vendor.</li>
+    </ul>
+    <h3>Decision Scientist · Mu Sigma</h3>
+    <p class="muted">June 2020 – June 2022 · Bengaluru</p>
+    <ul>
+      <li>Led a team of 6 decision scientists on inventory-performance analytics for a major FMCG company.</li>
+      <li>Handled communication with senior business stakeholders.</li>
+    </ul>
+
+    <h2>Selected work at TiVo</h2>
+    <h3>Content ingestion pipeline</h3>
+    <p>Around 4 million messages a day per provider, provider onboarding in 1 week, and an LLM tool that works out schema mapping rules.</p>
+    <h3>LLM layer for a voice assistant</h3>
+    <p>A hybrid design: NLU keeps fast catalog commands, vague and follow-up queries go to an LLM, and failures fall back to NLU. Includes a LiteLLM gateway with response caching and per-user budgets.</p>
+    <h3>Knowledge graph pipeline</h3>
+    <p>Incremental matching re-processes only changed items and the records that depend on them, which cut runtime.</p>
+    <h3>NLU and voice platform</h3>
+    <p>Operator onboarding cut from 3 months to 4 weeks, Finnish, Danish and Hungarian launched end to end, and declension support added to a C phonetic-matching engine.</p>
+
+    <h2>Education</h2>
+    <p><strong>B.Tech, Computer Science · UPES</strong> <span class="muted">May 2020</span><br />Specialization in Business Analytics and Optimization</p>
+    <h2>Certifications</h2>
+    <ul>{site.certifications.map((c) => <li>{c}</li>)}</ul>
+    <h2>Skills</h2>
+    {Object.entries(site.skills).map(([group, items]) => (
+      <><h3>{group}</h3><ul class="tags">{items.map((i) => <li>{i}</li>)}</ul></>
+    ))}
+    <h2>Beyond work</h2>
+    <ul class="tags">{site.interests.map((i) => <li>{i}</li>)}</ul>
+    <h2 id="contact">Work with me</h2>
+    <p>I'm looking to collaborate with researchers and freelancers. <a href={`mailto:${site.email}`}>Email me</a> or message me on <a href={site.linkedin}>LinkedIn</a>.</p>
+    {site.resume && <p><a class="button primary" href={site.resume}>Download résumé</a></p>}
+  </article>
+</Base>

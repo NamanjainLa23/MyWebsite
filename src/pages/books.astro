@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const books = await Promise.all(
+  (await getCollection('books'))
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(async (b) => ({ ...b, Content: (await render(b)).Content })),
+);
+---
+<Base title="Books">
+  <h1>Books</h1>
+  <p class="lead">Books I recommend.</p>
+  <ul class="list">
+    {books.map(({ data, Content }) => (
+      <li>
+        <h3>{data.title} {data.sample && <span class="badge">Sample</span>}</h3>
+        <p class="muted">{data.author}</p>
+        <Content />
+        <p class="row">
+          {data.amazon && <a class="button" href={data.amazon}>Amazon ↗</a>}
+          {data.flipkart && <a class="button" href={data.flipkart}>Flipkart ↗</a>}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Base>

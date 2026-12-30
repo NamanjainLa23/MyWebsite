@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../data';
+---
+<Base title="Projects">
+  <h1>Projects</h1>
+  <p class="lead">Demos are on each card. Live apps on free hosting can take a minute to wake up.</p>
+  <div class="grid">{(await getProjects()).map((p) => <ProjectCard project={p} />)}</div>
+</Base>

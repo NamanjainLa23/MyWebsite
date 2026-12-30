@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../data';
+
+const posts = await getPosts();
+const mine = posts.filter((p) => !p.data.by);
+const others = posts.filter((p) => p.data.by);
+---
+<Base title="Writing">
+  <h1>Writing</h1>
+  <PostList posts={mine} />
+  {others.length > 0 && (<><h2>Blogs I recommend</h2><PostList posts={others} /></>)}
+</Base>

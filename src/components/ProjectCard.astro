@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Video from './Video.astro';
+import ProjectLinks from './ProjectLinks.astro';
+
+interface Props { project: CollectionEntry<'projects'> }
+const { id, data } = Astro.props.project;
+---
+<article class="card">
+  <Video youtube={data.youtube} video={data.video} title={data.title} />
+  <h3><a href={`/projects/${id}/`}>{data.title}</a> {data.sample && <span class="badge">Sample</span>}</h3>
+  <p>{data.description}</p>
+  <ul class="tags">{data.tags.map((t) => <li>{t}</li>)}</ul>
+  <ProjectLinks data={data} />
+</article>

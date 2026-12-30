@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { data: CollectionEntry<'projects'>['data'] }
+const { title, live, github } = Astro.props.data;
+const repo = github?.replace(/\/$/, '');
+const issue = repo && `${repo}/issues/new?${new URLSearchParams({
+  title: `Change request: ${title}`,
+  body: '**What would you like changed?**\n\n\n**Why?**\n',
+})}`;
+---
+<p class="row">
+  {live && <a class="button primary" href={live}>Live demo ↗</a>}
+  {github && <a class="button" href={github}>GitHub ↗</a>}
+  {issue && <a class="button" href={issue}>Request changes</a>}
+</p>
