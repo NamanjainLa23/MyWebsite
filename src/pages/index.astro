@@ -6,14 +6,15 @@ import PostList from '../components/PostList.astro';
 import { site } from '../config';
 import { getProjects, getPosts } from '../data';
 
-const hasPhoto = existsSync('public/me.jpg');
+const hasPhoto = existsSync('public/me.png');
 const posts = await getPosts();
 const mine = posts.filter((p) => !p.data.by);
+const repo = (name: string) => `${site.github}/${name}`;
 const sections = [
-  { name: 'Projects', href: '/projects/', count: (await getProjects()).length, text: 'Things I have built, with demos.' },
-  { name: 'Writing', href: '/blog/', count: posts.length, text: 'Notes on what I learn, and blogs I like.' },
-  { name: 'Papers', href: '/papers/', count: (await getCollection('papers')).length, text: 'Research worth your time.' },
-  { name: 'Books', href: '/books/', count: (await getCollection('books')).length, text: 'Books I recommend.' },
+  { tag: 'Open source', name: 'Projects', href: '/projects/', count: (await getProjects()).length, text: 'Things I have built, with demo videos and code.' },
+  { tag: 'Notes', name: 'Writing', href: '/blog/', count: posts.length, text: 'What I am learning, and blogs worth reading.' },
+  { tag: 'Research', name: 'Papers', href: '/papers/', count: (await getCollection('papers')).length, text: 'Research papers I think are worth your time.' },
+  { tag: 'Reading list', name: 'Books', href: '/books/', count: (await getCollection('books')).length, text: 'Books I recommend.' },
 ];
 const links = [
   ['GitHub', site.github],
@@ -24,30 +25,33 @@ const links = [
 ---
 <Base>
   <section class="hero">
-    {hasPhoto && <img class="avatar" src="/me.jpg" alt={site.name} width="112" height="112" />}
-    <h1>Hey, I'm {site.name.split(' ')[0]}.</h1>
-    <p class="lead">{site.tagline}</p>
-    {site.bio.map((p) => <p>{p}</p>)}
-    <p class="row">{links.map(([label, href]) => <a class="button" href={href}>{label}</a>)}</p>
+    <div class="intro">
+      <h1>Hey, I am {site.name.split(' ')[0]}</h1>
+      <p class="tagline">{site.tagline}</p>
+
+      <p>I am a data and AI engineer based in Bengaluru. I am currently a Senior Data Engineer at <a href="https://www.xperi.com">Xperi</a>, where I build the content data pipelines behind <a href="https://www.tivo.com">TiVo</a>.</p>
+      <p>Before this role I was a Software Engineer at Xperi, working on the language understanding, voice and LLM layers of TiVo's voice assistant, used by 50 million people across 17 operators.</p>
+      <p>I started at <a href="https://www.mu-sigma.com">Mu Sigma</a> as a Decision Scientist, leading a team of six on inventory analytics, after studying Computer Science at <a href="https://www.upes.ac.in">UPES</a>.</p>
+      <p>I like building things on the side: <a href={repo('tv-discovery-mcp')}>TV Discovery MCP</a> and <a href={repo('EchoSeek')}>EchoSeek</a> (both Xperi hackathon winners), a <a href={repo('NBA')}>3D basketball arena</a> and a <a href={repo('CommunityLibrary')}>Community Library</a> for sharing books. You can see them all in <a href="/projects/">projects</a>.</p>
+      <p>Away from the keyboard it is maths, physics, basketball, guitar and boxing. I am always glad to collaborate with researchers and freelancers, so <a href={`mailto:${site.email}`}>say hello</a>.</p>
+
+      <p class="row">{links.map(([label, href]) => <a class="button" href={href}>{label}</a>)}</p>
+    </div>
+    {hasPhoto && <img class="portrait" src="/me.png" alt={site.name} width="640" height="605" />}
   </section>
 
-  <h2>Explore</h2>
+  <h2 class="serif">Explore work and writing</h2>
+  <p class="muted">Everything I build, read and write about.</p>
   <div class="grid tiles">
     {sections.map((s) => (
-      <a class="card" href={s.href}>
-        <span class="count">{s.count || 'Soon'}</span>
-        <h3>{s.name} →</h3>
+      <a class="card tile" href={s.href}>
+        <span class="tile-top"><span class="label">{s.tag}</span><span class="count">{s.count || 'Soon'}</span></span>
+        <h3>{s.name}</h3>
         <p>{s.text}</p>
+        <span class="more">View {s.name.toLowerCase()} <span aria-hidden="true">→</span></span>
       </a>
     ))}
   </div>
 
-  {mine.length > 0 && (<><h2>Latest writing</h2><PostList posts={mine.slice(0, 3)} /></>)}
-
-  {site.openToWork && (
-    <>
-      <h2>Work with me</h2>
-      <p><a href="/about/#contact">{site.openToWork} →</a></p>
-    </>
-  )}
+  {mine.length > 0 && (<><h2 class="serif">Latest writing</h2><PostList posts={mine.slice(0, 3)} /></>)}
 </Base>
